@@ -1,0 +1,23 @@
+name: Puerta de release
+
+on:
+  pull_request_target:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  allow-develop-only:
+    name: Verificar rama de origen
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Exigir develop como rama de origen
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "Las pull requests hacia main deben provenir de develop."
+            exit 1
+          fi
