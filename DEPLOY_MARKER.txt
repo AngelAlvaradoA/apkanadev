@@ -1,0 +1,5 @@
+Project: apkanadev
+Target: https://apkanadev.com/pruebas-astro/
+Commit: 75c488e6318e38cd4b45469f104898abdb88c639
+Run: https://github.com/AngelAlvaradoA/apkanadev/actions/runs/30308986371
+Deployed at UTC: 2026-07-27T21:58:50Z
