@@ -80,8 +80,30 @@ const sources = [
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        const storageKey = 'apkanadev-theme';
+        const lightTheme = 'apkanadev';
+        const darkTheme = 'apkanadev-dark';
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let theme = prefersDark ? darkTheme : lightTheme;
+
+        try {
+          const savedTheme = window.localStorage.getItem(storageKey);
+          if (savedTheme === lightTheme || savedTheme === darkTheme) {
+            theme = savedTheme;
+          }
+        } catch {
+          theme = prefersDark ? darkTheme : lightTheme;
+        }
+
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme === darkTheme ? 'dark' : 'light';
+      })();
+    </script>
   </head>
-  <body class="min-h-dvh">
+  <body class="min-h-dvh text-base-content">
     <a
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-neutral focus:px-4 focus:py-3 focus:text-neutral-content"
       href="#contenido"
@@ -89,16 +111,17 @@ const sources = [
       Saltar al contenido
     </a>
 
-    <header class="border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header class="border-b border-base-300 bg-base-100/90 backdrop-blur">
       <nav
         class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
         aria-label="Navegacion principal"
       >
-        <a class="font-bold text-neutral" href="/pruebas-astro/" aria-label="Inicio Apkana IA">
+        <a class="font-bold text-base-content" href="/pruebas-astro/" aria-label="Inicio Apkana IA">
           Apkana IA
         </a>
         <div class="hidden items-center gap-2 sm:flex">
           <a class="btn btn-ghost btn-sm" href="#estadisticas">Estadisticas</a>
+          <a class="btn btn-ghost btn-sm" href="#tema">Tema</a>
           <a class="btn btn-ghost btn-sm" href="#fuentes">Fuentes</a>
         </div>
       </nav>
@@ -110,10 +133,10 @@ const sources = [
           <p class="mb-4 inline-flex rounded-md bg-primary/10 px-3 py-2 text-sm font-bold text-primary">
             Inteligencia artificial en uso real
           </p>
-          <h1 class="text-balance text-4xl font-black leading-tight text-neutral sm:text-5xl lg:text-6xl">
+          <h1 class="text-balance text-4xl font-black leading-tight text-base-content sm:text-5xl lg:text-6xl">
             La IA ya no es una promesa: se esta convirtiendo en habito operativo.
           </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-700">
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-base-content/75">
             Una vista breve para entender adopcion, casos de uso y el reto que
             viene despues: gobernar la IA sin frenar el aprendizaje de los equipos.
           </p>
@@ -123,27 +146,27 @@ const sources = [
           </div>
         </div>
 
-        <aside class="rounded-lg border border-slate-200 bg-white p-4 shadow-xl" aria-label="Resumen de adopcion IA">
+        <aside class="rounded-lg border border-base-300 bg-base-100 p-4 shadow-xl" aria-label="Resumen de adopcion IA">
           <div class="stats stats-vertical w-full bg-transparent shadow-none">
             <div class="stat px-2">
-              <div class="stat-title text-slate-600">Senal principal</div>
+              <div class="stat-title text-base-content/65">Senal principal</div>
               <div class="stat-value text-primary">88%</div>
-              <div class="stat-desc text-slate-600">uso regular de IA en al menos una funcion</div>
+              <div class="stat-desc text-base-content/65">uso regular de IA en al menos una funcion</div>
             </div>
             <div class="stat px-2">
-              <div class="stat-title text-slate-600">Riesgo frecuente</div>
+              <div class="stat-title text-base-content/65">Riesgo frecuente</div>
               <div class="stat-value text-secondary">Pilotos</div>
-              <div class="stat-desc text-slate-600">muchos equipos aun no pasan a operacion medible</div>
+              <div class="stat-desc text-base-content/65">muchos equipos aun no pasan a operacion medible</div>
             </div>
           </div>
         </aside>
       </section>
 
-      <section id="estadisticas" class="border-y border-slate-200 bg-white py-14 sm:py-16">
+      <section id="estadisticas" class="border-y border-base-300 bg-base-100 py-14 sm:py-16">
         <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="max-w-3xl">
             <p class="text-sm font-bold uppercase text-primary">Metricas clave</p>
-            <h2 class="mt-3 text-3xl font-black text-neutral sm:text-4xl">
+            <h2 class="mt-3 text-3xl font-black text-base-content sm:text-4xl">
               Tres numeros para leer el momento actual.
             </h2>
           </div>
@@ -151,11 +174,11 @@ const sources = [
           <div class="mt-8 grid gap-4 md:grid-cols-3">
             {
               adoptionStats.map((stat) => (
-                <article class="card rounded-lg border border-slate-200 bg-white shadow-sm">
+                <article class="card rounded-lg border border-base-300 bg-base-100 shadow-sm">
                   <div class="card-body gap-4">
-                    <p class="text-5xl font-black text-neutral">{stat.value}</p>
-                    <h3 class="text-lg font-bold leading-7 text-slate-800">{stat.label}</h3>
-                    <p class="text-sm font-semibold text-slate-500">{stat.source}</p>
+                    <p class="text-5xl font-black text-base-content">{stat.value}</p>
+                    <h3 class="text-lg font-bold leading-7 text-base-content/85">{stat.label}</h3>
+                    <p class="text-sm font-semibold text-base-content/55">{stat.source}</p>
                   </div>
                 </article>
               ))
@@ -167,10 +190,10 @@ const sources = [
       <section id="patrones" class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div>
           <p class="text-sm font-bold uppercase text-secondary">Uso cotidiano</p>
-          <h2 class="mt-3 text-3xl font-black text-neutral sm:text-4xl">
+          <h2 class="mt-3 text-3xl font-black text-base-content sm:text-4xl">
             Donde empieza a crear valor.
           </h2>
-          <p class="mt-5 text-base leading-7 text-slate-700">
+          <p class="mt-5 text-base leading-7 text-base-content/75">
             El patron mas sano no es reemplazar criterio humano, sino reducir friccion
             en tareas repetibles y medir calidad, tiempo y riesgo.
           </p>
@@ -179,14 +202,81 @@ const sources = [
         <div class="grid gap-4 sm:grid-cols-2">
           {
             useCases.map((item) => (
-              <article class="rounded-lg border border-slate-200 bg-white/85 p-5 shadow-sm">
-                <h3 class="text-lg font-bold text-neutral">{item}</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600">
+              <article class="rounded-lg border border-base-300 bg-base-100/85 p-5 shadow-sm">
+                <h3 class="text-lg font-bold text-base-content">{item}</h3>
+                <p class="mt-3 text-sm leading-6 text-base-content/65">
                   Requiere datos confiables, responsables claros y validacion humana.
                 </p>
               </article>
             ))
           }
+        </div>
+      </section>
+
+      <section id="tema" class="border-y border-base-300 bg-base-200/70 py-14 sm:py-16">
+        <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+          <div>
+            <p class="text-sm font-bold uppercase text-primary">Preferencia visual</p>
+            <h2 class="mt-3 text-3xl font-black text-base-content sm:text-4xl">
+              Cambia la pagina entre modo claro y oscuro.
+            </h2>
+            <p class="mt-5 text-base leading-7 text-base-content/75">
+              El tema se guarda en este navegador y tambien respeta la preferencia
+              del sistema cuando no hay una eleccion previa.
+            </p>
+            <button
+              class="btn btn-primary mt-6 min-h-12"
+              type="button"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-describedby="theme-status"
+            >
+              Cambiar tema
+            </button>
+            <p id="theme-status" class="mt-3 text-sm font-semibold text-base-content/65" data-theme-status>
+              Modo claro activo
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2" aria-label="Vista previa de temas">
+            <article
+              class="rounded-lg border border-primary bg-base-100 p-5 shadow-sm ring-2 ring-primary/25"
+              data-theme="apkanadev"
+              data-theme-card="apkanadev"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-lg font-bold text-base-content">Claro</h3>
+                <span class="badge badge-primary">Activo</span>
+              </div>
+              <div class="mt-5 grid grid-cols-3 gap-2" aria-hidden="true">
+                <span class="h-14 rounded-md bg-primary"></span>
+                <span class="h-14 rounded-md bg-secondary"></span>
+                <span class="h-14 rounded-md bg-accent"></span>
+              </div>
+              <p class="mt-4 text-sm leading-6 text-base-content/65">
+                Superficies limpias, alto contraste y lectura comoda de dia.
+              </p>
+            </article>
+
+            <article
+              class="rounded-lg border border-base-300 bg-base-100 p-5 shadow-sm"
+              data-theme="apkanadev-dark"
+              data-theme-card="apkanadev-dark"
+            >
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-lg font-bold text-base-content">Oscuro</h3>
+                <span class="badge badge-ghost">Disponible</span>
+              </div>
+              <div class="mt-5 grid grid-cols-3 gap-2" aria-hidden="true">
+                <span class="h-14 rounded-md bg-primary"></span>
+                <span class="h-14 rounded-md bg-secondary"></span>
+                <span class="h-14 rounded-md bg-accent"></span>
+              </div>
+              <p class="mt-4 text-sm leading-6 text-base-content/65">
+                Fondo profundo, acentos vivos y menor fatiga en ambientes oscuros.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -214,9 +304,9 @@ const sources = [
       </section>
 
       <section id="fuentes" class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 class="text-2xl font-black text-neutral">Fuentes y criterio</h2>
-          <p class="mt-3 max-w-3xl leading-7 text-slate-700">
+        <div class="rounded-lg border border-base-300 bg-base-100 p-6 shadow-sm">
+          <h2 class="text-2xl font-black text-base-content">Fuentes y criterio</h2>
+          <p class="mt-3 max-w-3xl leading-7 text-base-content/75">
             Los datos se usan como indicadores editoriales, no como auditoria sectorial.
             Antes de publicar una campana final conviene fijar pais, industria y fecha de corte.
           </p>
@@ -234,5 +324,61 @@ const sources = [
         </div>
       </section>
     </main>
+    <script is:inline>
+      (() => {
+        const storageKey = 'apkanadev-theme';
+        const lightTheme = 'apkanadev';
+        const darkTheme = 'apkanadev-dark';
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        const status = document.querySelector('[data-theme-status]');
+        const themeCards = document.querySelectorAll('[data-theme-card]');
+
+        const applyTheme = (theme, shouldPersist = false) => {
+          const isDark = theme === darkTheme;
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+
+          if (toggle) {
+            toggle.setAttribute('aria-pressed', String(isDark));
+            toggle.textContent = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+          }
+
+          if (status) {
+            status.textContent = isDark ? 'Modo oscuro activo' : 'Modo claro activo';
+          }
+
+          themeCards.forEach((card) => {
+            const isActive = card.getAttribute('data-theme-card') === theme;
+            const badge = card.querySelector('.badge');
+            card.classList.toggle('border-primary', isActive);
+            card.classList.toggle('ring-2', isActive);
+            card.classList.toggle('ring-primary/25', isActive);
+            card.classList.toggle('border-base-300', !isActive);
+
+            if (badge) {
+              badge.textContent = isActive ? 'Activo' : 'Disponible';
+              badge.classList.toggle('badge-primary', isActive);
+              badge.classList.toggle('badge-ghost', !isActive);
+            }
+          });
+
+          if (shouldPersist) {
+            try {
+              window.localStorage.setItem(storageKey, theme);
+            } catch {
+              return;
+            }
+          }
+        };
+
+        applyTheme(root.getAttribute('data-theme') === darkTheme ? darkTheme : lightTheme);
+
+        toggle?.addEventListener('click', () => {
+          const nextTheme = root.getAttribute('data-theme') === darkTheme ? lightTheme : darkTheme;
+          applyTheme(nextTheme, true);
+        });
+      })();
+    </script>
   </body>
 </html>
